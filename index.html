@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calendrier de l’Avent – 24 jours de force intérieure, de bien-être et de douceur.">
+<title>Calendrier de l’Avent – Christine Blondiau</title>
+<style>
+:root{--gold:#c99d4e;--gold-light:#f7df9e;--wine:#7b1019;--cream:#fff5df;--ink:#422718}
+*{box-sizing:border-box}html{background:#26130f;min-height:100%;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,#754022,#24120f 78%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:18px 10px 54px;overflow-x:hidden;overflow-y:auto}
+.wrap{width:min(768px,100%);margin:auto;padding-bottom:24px}.poster{position:relative;width:100%;line-height:0;border:2px solid #c99d4e;border-radius:16px;overflow:hidden;box-shadow:0 18px 55px #0009;background:#4b281a}.poster img{display:block;width:100%;height:auto}.doors{position:absolute;left:2.75%;top:30.55%;width:94.5%;height:33.3%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);column-gap:1.1%;row-gap:1.35%}.door{border:2px solid transparent;border-radius:8px;background:transparent;cursor:pointer;min-width:0;padding:0;transition:background .15s,border-color .15s,transform .15s}.door:hover,.door:focus-visible{border-color:#fff0b0;background:#fff2c52b;outline:none;box-shadow:0 0 12px #ffe6a8a6;transform:scale(1.025)}.door:active{transform:scale(.98)}
+.music-control{text-align:center;padding:12px 8px 0}.music-control button{border:1px solid #d5b46e;border-radius:999px;padding:10px 22px;background:linear-gradient(135deg,#85151c,#510b12);color:#fff0c8;font:13px Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 14px #0005}.music-control button:hover{filter:brightness(1.15)}.footer{text-align:center;color:#f4dfb8;font-size:13px;letter-spacing:.03em;padding:16px 8px 0;text-shadow:0 2px 8px #000}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vh,28px) 14px;background:#160b0bd9;backdrop-filter:blur(5px);z-index:10;overflow-y:auto}.modal.show{display:flex}.card{position:relative;width:min(700px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;padding:3px;border:2px solid var(--gold);border-radius:22px;background:linear-gradient(135deg,#f9e8bf,#c99d4e 48%,#f7e4b5);box-shadow:0 24px 80px #000b;scrollbar-width:thin;scrollbar-color:#b88b42 #f4e5c6}.card-inner{position:relative;min-height:340px;overflow:hidden;border-radius:18px;padding:34px 28px 34px;text-align:center;background:radial-gradient(circle at 50% 0,#fffdf5,#f5e6c8 70%,#e9d1a1);color:var(--ink)}.card-inner:before,.card-inner:after{position:absolute;color:#9b762f;opacity:.9;pointer-events:none;text-shadow:0 1px 4px #fff}.card-inner:before{content:'❧  ✦  ❧';top:12px;left:16px;font-size:23px;letter-spacing:3px}.card-inner:after{content:'✦  ❧  ✦';right:16px;bottom:12px;font-size:23px;letter-spacing:3px}.card-inner .ornament{display:block;margin:12px auto 0;color:#a8792d;font-size:25px;letter-spacing:7px}.card-inner:after{z-index:0}.day{font:12px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#88642d}.heart{color:#b88635;font-size:23px;margin:10px 0}.card h2{font-size:clamp(25px,5vw,38px);line-height:1.1;color:#85151c;margin:6px 0 18px;text-transform:uppercase}.card p{font-size:clamp(17px,3vw,21px);line-height:1.65;white-space:pre-line;margin:0 auto;max-width:510px}.close{margin-top:25px;border:1px solid #d4ae63;border-radius:999px;padding:12px 34px;background:linear-gradient(135deg,#8d111b,#570b12);color:#fff0c8;font:16px Georgia,serif;letter-spacing:.08em;cursor:pointer}.close:hover{filter:brightness(1.15)}
+@media(max-width:600px){body{padding:8px 5px 34px}.poster{border-radius:9px;border-width:1px}.door{border-radius:5px}.footer{font-size:11px;line-height:1.5;padding-bottom:12px}.music-control{padding-top:16px}.modal{align-items:center;padding:12px 9px}.card{max-height:calc(100dvh - 24px);border-radius:17px}.card-inner{min-height:300px;padding:34px 19px 38px}.card h2{font-size:clamp(23px,7vw,32px)}.card p{font-size:clamp(16px,4.3vw,19px);line-height:1.55}.close{margin-top:22px;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><main class="wrap">
+<div class="poster" aria-label="Calendrier de l’Avent avec ballerine et casse-noisette, 24 portes interactives">
+<img src="visuel-calendrier-complet.jpg" alt="Ballerine et prince casse-noisette dans un décor de Noël doré. Calendrier de l’Avent de 24 jours.">
+<div class="doors" id="doors" aria-label="Choisir un jour du calendrier"></div>
+</div>
+<div class="music-control"><button id="musicButton" type="button" aria-pressed="false">♫ ÉCOUTER LA MUSIQUE</button><audio id="adventMusic" preload="none" src="musique-calendrier-avent.mp3"></audio></div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="message" onclick="if(event.target===this)closeDay()">
+<div class="card"><div class="card-inner"><div class="day" id="day"></div><div class="heart">♡</div><h2 id="title"></h2><p id="message"></p><div class="heart">♡</div><button class="close" type="button" onclick="closeDay()">FERMER</button></div></div>
+</div>
+<script>
+const data=[
+['VALEUR PERSONNELLE','Tu n’as pas besoin d’être parfait(e) pour avoir de la valeur. Tu es déjà assez, exactement comme tu es aujourd’hui.'],
+['SÉRÉNITÉ','Accorde-toi le droit de ralentir. Le repos n’est pas une récompense à mériter : c’est un besoin essentiel.'],
+['BIENVEILLANCE ENVERS SOI','Sois aussi doux ou douce avec toi-même que tu l’es avec les personnes que tu aimes. Tu mérites ta propre amitié.'],
+['CONFIANCE EN SOI','Tu n’as pas besoin de tout contrôler pour avancer. Fais confiance à ta capacité de rebondir lorsque les choses prennent une autre direction.'],
+['LIMITES SAINES','Tes limites ne sont pas un rejet de l’autre. Elles sont un choix conscient en faveur de ton énergie et de ton équilibre.'],
+['ÉMOTIONS POSITIVES','Permets-toi d’accueillir ce que tu ressens. Chaque émotion a le droit d’exister, et aucune ne dure éternellement.'],
+['FORCE','Tu es plus fort(e) que tu ne le penses. Regarde le chemin parcouru et tout ce que tu as déjà traversé.'],
+['CROISSANCE','La croissance se construit par de petits pas, pas par de grands bonds. Chaque pas en avant, même discret, est un progrès.'],
+['CLARTÉ','Tu n’as pas besoin de connaître aujourd’hui toutes les réponses pour demain. Accueille simplement la clarté de cet instant.'],
+['UNITÉ INTÉRIEURE','Ton mélange unique de qualités et d’imperfections fait de toi la personne que tu es. Accueille cette singularité.'],
+['APPRENTISSAGE','Les erreurs ne prouvent pas un échec. Elles montrent que tu as le courage d’essayer, d’apprendre et de continuer.'],
+['FIERTÉ','Tu peux être fier/fière de ces victoires silencieuses que personne d’autre ne remarque. Ta propre reconnaissance compte.'],
+['CHOIX','Tu es l’auteur ou l’autrice de ton histoire. Aujourd’hui, tu peux tourner une page ou choisir une nouvelle direction.'],
+['CONCENTRATION','Dirige ton énergie vers ce sur quoi tu peux agir. Ce à quoi tu accordes ton attention peut grandir.'],
+['PRIORITÉS','Dire non à ce qui ne te correspond pas, c’est dire un oui puissant à tes priorités et à ta tranquillité.'],
+['BIEN-ÊTRE','Tu n’es pas responsable du bonheur du monde entier. Ton bien-être mérite lui aussi ton attention et tes soins.'],
+['AUTHENTICITÉ','Laisse de côté les attentes des autres. Le chemin que tu as à suivre est celui qui respecte qui tu es vraiment.'],
+['VALEURS','La réussite ne se mesure pas seulement à ce que tu possèdes ou accomplis, mais aussi à ta fidélité à tes valeurs.'],
+['RECONNAISSANCE','Même les journées grises peuvent contenir une raison de gratitude. Le bonheur se cache souvent dans les choses simples.'],
+['BIENVEILLANCE','Tu n’es pas seul(e). Oser recevoir du soutien et demander de l’aide est une preuve de force, jamais de faiblesse.'],
+['FORCE INTÉRIEURE','Ce qui est derrière toi et ce qui t’attend devant toi ne sont rien comparés à la force qui vit en toi.'],
+['LIBERTÉ','Offre-toi la liberté de changer. Tu n’es pas obligé(e) de rester la personne que tu étais hier.'],
+['CONFIANCE','Fais confiance au chemin. Parfois, le détour est précisément ce qui te permet de découvrir ce qui compte vraiment.'],
+['DOUCEUR','Termine cette année avec douceur envers toi-même. Tu as fait de ton mieux avec les ressources et l’énergie dont tu disposais. Tu peux accueillir la suite avec confiance.']
+];
+const music=document.getElementById('adventMusic');
+const musicButton=document.getElementById('musicButton');
+musicButton.addEventListener('click',async()=>{if(music.paused){try{await music.play();musicButton.textContent='Ⅱ METTRE EN PAUSE';musicButton.setAttribute('aria-pressed','true')}catch(e){musicButton.textContent='♫ RÉESSAYER LA MUSIQUE'}}else{music.pause();musicButton.textContent='♫ ÉCOUTER LA MUSIQUE';musicButton.setAttribute('aria-pressed','false')}});
+music.addEventListener('ended',()=>{musicButton.textContent='♫ ÉCOUTER À NOUVEAU';musicButton.setAttribute('aria-pressed','false')});
+const doors=document.getElementById('doors');
+data.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='door';b.setAttribute('aria-label',`Ouvrir le jour ${i+1} : ${item[0]}`);b.title=`Jour ${i+1} – ${item[0]}`;b.addEventListener('click',()=>openDay(i));doors.appendChild(b)});
+function openDay(i){document.getElementById('day').textContent='JOUR '+(i+1);document.getElementById('title').textContent=data[i][0];document.getElementById('message').textContent=data[i][1];document.getElementById('modal').classList.add('show');document.body.style.overflow='hidden';document.querySelector('.card').scrollTop=0;document.querySelector('.close').focus()}
+function closeDay(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDay()});
+</script></body></html>
